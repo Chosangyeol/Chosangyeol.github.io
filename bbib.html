@@ -68,6 +68,32 @@
   </div>
 </section>
 
+<!-- ===== 구조 ===== -->
+<section id="arch">
+  <div class="wrap">
+    <p class="eyebrow">Architecture</p>
+    <h2 class="block-title" style="margin-bottom:12px">레벨 씬은 같은 뼈대 위에 배치만 바꿉니다</h2>
+    <p class="sec-lead" style="margin:0 0 28px">8개 레벨 씬이 같은 매니저 구성을 공유하고, 기둥·함정·쓰레기 배치와 줄의 시작 모양만 레벨마다 다릅니다.</p>
+    <div class="flow">
+      <div class="node"><p class="t">인트로 컷씬</p><p>만화 컷 연출</p></div>
+      <p class="arrow">→</p>
+      <div class="node"><p class="t">로비</p><p>스테이지 선택 게이트</p></div>
+      <p class="arrow">⇄</p>
+      <div class="node main"><p class="t">level_1 ~ 8</p><p>로프 · 함정 · HUD</p></div>
+      <p class="arrow">→</p>
+      <div class="node"><p class="t">엔딩 컷씬</p><p>전 스테이지 클리어</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><p class="tag">로프 코어 <span class="own team">공동</span></p><h3>RopeSystem · Peg</h3><p>두 플레이어를 잇는 베를레(Verlet) 밧줄. 기둥 감김 판정, 최대 길이와 장력, 끊어짐을 처리하고 감긴 각도를 HUD에 넘깁니다.</p></div>
+      <div class="card"><p class="tag">함정·기믹 <span class="own">내 담당</span></p><h3>Obstacle · Effector</h3><p>감속·넉백·끌어당김·즉사 효과와 몬스터, 버튼·문, 움직이는 장애물. 이동 속도 효과는 <code>Effector</code>가 출처별로 모아 계산합니다.</p></div>
+      <div class="card"><p class="tag">레벨 데이터</p><h3>StageData · StageInitializer</h3><p>에디터에서 플레이어를 움직여 만든 줄 모양을 ScriptableObject에 캡처하고, 레벨 시작 시 그대로 복원합니다.</p></div>
+      <div class="card"><p class="tag">승패 판정</p><h3>CanvasIngame · TryWinArea</h3><p>줄이 모두 풀리고 쓰레기가 0이면 클리어 조건 달성, 둘이 로켓에 타면 클리어. 제한 시간, 장력 게이지, 함정으로 실패합니다.</p></div>
+      <div class="card"><p class="tag">점수 <span class="own">내 담당</span></p><h3>TrashManager</h3><p>레벨에 놓인 쓰레기를 등록하고 수집할 때마다 남은 개수를 HUD에 알립니다.</p></div>
+      <div class="card"><p class="tag">진행·저장 <span class="own">내 담당</span></p><h3>LobbyGate · SceneLoader · UserDataManager</h3><p>로비 게이트로 스테이지에 들어가고, 클리어 기록을 저장해 다음 스테이지를 엽니다.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== 담당 ===== -->
 <section id="role">
   <div class="wrap">

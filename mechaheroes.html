@@ -66,6 +66,31 @@
   </div>
 </section>
 
+<!-- ===== 구조 ===== -->
+<section id="arch">
+  <div class="wrap">
+    <p class="eyebrow">Architecture</p>
+    <h2 class="block-title" style="margin-bottom:12px">유닛 하나가 상태 머신과 공격 전략으로 움직입니다</h2>
+    <p class="sec-lead" style="margin:0 0 28px">타이틀에서 스테이지 1~3 씬으로 넘어갑니다. 아군 메카(TowerBase)와 적(EnemyBase)이 같은 UnitBase를 상속해 상태 머신과 공격 구조를 함께 씁니다.</p>
+    <div class="flow">
+      <div class="node"><p class="t">구매 · 스폰</p><p>TowerSpawner · EnemySpawner</p></div>
+      <p class="arrow">→</p>
+      <div class="node main"><p class="t">UnitBase + StateMachine</p><p>생성 → 행군 → 공격 → 사망</p></div>
+      <p class="arrow">→</p>
+      <div class="node"><p class="t">IAttackBehaviour</p><p>AttackFactory가 공격 유형별로 생성</p></div>
+      <p class="arrow">→</p>
+      <div class="node"><p class="t">GameManager · GameTarget</p><p>골드 · 게이지 · 기지 체력과 승패</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><p class="tag">유닛 <span class="own">내 담당</span></p><h3>UnitBase · StateMachine</h3><p>생성·행군·공격·사망을 상태로 나누고, 상태마다 타깃 탐색과 이동·공격을 처리합니다.</p></div>
+      <div class="card"><p class="tag">공격 <span class="own">내 담당</span></p><h3>IAttackBehaviour · AttackFactory</h3><p>근거리·원거리 × 단일·범위와 프로토콜 메카 공격을 전략 패턴으로 분리해, 유닛은 공격 방식을 몰라도 됩니다.</p></div>
+      <div class="card"><p class="tag">게임 진행 <span class="own">내 담당</span></p><h3>GameManager · GameTarget</h3><p>골드 수입과 강화, 프로토콜 게이지, 기지 체력에 따른 승패를 관리합니다.</p></div>
+      <div class="card"><p class="tag">데이터·풀링</p><h3>UnitSO · PoolManager</h3><p>유닛 능력치와 풀 설정을 ScriptableObject로 두고, 유닛과 투사체를 오브젝트 풀로 재사용합니다.</p></div>
+      <div class="card"><p class="tag">화면·오디오</p><h3>UIManager · InGameUI · AudioManager</h3><p>씬 전환과 패널 연출, 골드·게이지·체력 표시, 사운드를 처리합니다. 인게임 UI는 제가 맡았습니다.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== 담당 ===== -->
 <section id="role">
   <div class="wrap">

@@ -67,6 +67,31 @@
   </div>
 </section>
 
+<!-- ===== 구조 ===== -->
+<section id="arch">
+  <div class="wrap">
+    <p class="eyebrow">Architecture</p>
+    <h2 class="block-title" style="margin-bottom:12px">주문 입력과 경쟁 빵집 공격이 한 화면에서 동시에 돕니다</h2>
+    <p class="sec-lead" style="margin:0 0 28px">씬은 타이틀과 메인 스테이지 두 개이고, 메인 스테이지 안에서 스테이지 1~3을 데이터만 바꿔 이어 갑니다.</p>
+    <div class="flow">
+      <div class="node"><p class="t">PlayerInputManager</p><p>방향키·스페이스 / 좌·우 패링</p></div>
+      <p class="arrow">→</p>
+      <div class="node main"><p class="t">ArrowSystem</p><p>주문 커맨드 판정 · 폭탄빵</p></div>
+      <p class="arrow">⇄</p>
+      <div class="node"><p class="t">EnemyAttackController</p><p>경쟁 빵집 폭탄 · 패링 판정</p></div>
+      <p class="arrow">→</p>
+      <div class="node"><p class="t">GameManager · Stage</p><p>양쪽 체력 · 2분 제한 · 승패</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><p class="tag">커맨드 입력 <span class="own">내 담당</span></p><h3>ArrowSystem · PlayerInputManager</h3><p>Input System 액션을 커맨드 입력과 패링으로 나눠 전달하고, 주문 커맨드 생성·판정과 폭탄빵 투척을 처리합니다.</p></div>
+      <div class="card"><p class="tag">게임 흐름 <span class="own">내 담당</span></p><h3>GameManager</h3><p>3초 준비 → 진행 → 체력 비교로 클리어·게임오버 → 대화 → 다음 스테이지, 3스테이지 후 엔딩까지 관리합니다.</p></div>
+      <div class="card"><p class="tag">스테이지 데이터 <span class="own">내 담당</span></p><h3>Stage · StageDatabase</h3><p>경쟁 빵집 체력, 자동 회복량·주기, 폭탄 피해, 클리어 보너스를 ScriptableObject로 두고 스테이지마다 불러옵니다.</p></div>
+      <div class="card"><p class="tag">적 공격</p><h3>EnemyAttackController</h3><p>무작위 좌·우 폭탄 공격과 경고 표시, 패링 성공·실패에 따른 피해를 처리합니다.</p></div>
+      <div class="card"><p class="tag">연출</p><h3>UIManager · DialogManager · SoundManager</h3><p>체력바·타이머·콤보 UI, 스테이지 사이 대화, 배경음과 효과음. 대화와 사운드 관리는 제가 만들었습니다.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== 핵심 구현 ===== -->
 <section id="core">
   <div class="wrap">
