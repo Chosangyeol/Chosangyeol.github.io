@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메카히어로즈 | 조상열 포트폴리오</title>
+<meta name="description" content="2025 순천 AI 게임잼 특별상. 3일 동안 만든 2D 횡스크롤 디펜스 게임 메카히어로즈의 유닛 FSM, 공격 전략 패턴, 경제 시스템 구현.">
+<meta property="og:title" content="메카히어로즈 | 조상열 포트폴리오">
+<meta property="og:image" content="assets/mechaheroes-cover.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Cinzel:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">조상열<span>.</span></a>
+    <ul>
+      <li class="hide-sm"><a href="index.html#projects">Projects</a></li>
+      <li><a href="astella.html">Astella</a></li>
+      <li><a href="indgamegem.html">폭탄빵</a></li>
+      <li><a href="mechaheroes.html" aria-current="page">메카히어로즈</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===== 개요 ===== -->
+<section class="p-hero noposter">
+  <div class="wrap grid">
+    <div class="two" style="align-items:center">
+      <div>
+        <p class="eyebrow">Project 03 · 게임잼</p>
+        <h1>메카히어로즈</h1>
+        <p class="one">메카를 생산해 출격시키고, 프로토콜 메카로 전세를 뒤집어 오염된 순천만을 되찾는 2D 횡스크롤 디펜스 게임</p>
+        <p class="award">🏆 2025 순천 AI 게임잼 특별상</p>
+      </div>
+      <!-- 유튜브 영상 ID를 data-youtube에 넣으세요. 비워 두면 커버 이미지가 보입니다 -->
+      <div class="video" id="video" data-youtube="" data-title="메카히어로즈 플레이 영상" data-poster="assets/mechaheroes-cover.webp"></div>
+    </div>
+    <table class="facts">
+      <tr><th>개발 기간</th><td>2025.09.26 ~ 09.28 (게임잼, 2박 3일)</td></tr>
+      <tr><th>엔진 / 언어</th><td>Unity 2022.3 (2D URP) / C#</td></tr>
+      <tr><th>개발 인원</th><td>팀 프로젝트 · 프로그래머 2인</td></tr>
+      <tr><th>내 역할</th><td>전투·유닛·경제 등 인게임 게임플레이 전체</td></tr>
+      <tr><th>기여도</th><td>게임 스크립트의 약 58% (약 1,490줄)</td></tr>
+      <tr><th>저장소</th><td><a href="https://github.com/SungJieundev/2025AIGameJam" target="_blank" rel="noopener">github.com/SungJieundev/2025AIGameJam</a></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ===== 담당 ===== -->
+<section id="role">
+  <div class="wrap">
+    <p class="eyebrow">Role</p>
+    <h2 class="block-title">전투가 돌아가는 모든 코드를 맡았습니다</h2>
+    <p class="sec-lead" style="margin:10px 0 32px">팀원은 타이틀·도감·인트로 컷씬 등 메뉴 UI와 오디오, 오브젝트 풀을 맡았고, 저는 스테이지 안에서 일어나는 게임플레이를 만들었습니다.</p>
+    <div class="grid2">
+      <div class="card">
+        <p class="tag">유닛</p>
+        <h3>FSM과 공격 방식</h3>
+        <p>생성 → 행군 → 공격 → 사망 상태 머신, 근거리·원거리 × 단일·범위 공격 4종과 프로토콜 메카 전용 공격, 투사체</p>
+      </div>
+      <div class="card">
+        <p class="tag">게임 진행</p>
+        <h3>경제와 승패</h3>
+        <p>초당 골드 수입, 수입·최대 보유량 강화, 아군 공격력 강화, 프로토콜 게이지, 기지 체력에 따른 승리·패배</p>
+      </div>
+      <div class="card">
+        <p class="tag">스폰</p>
+        <h3>아군 생산과 적 웨이브</h3>
+        <p>골드·유닛별 대기시간을 확인하는 메카 구매, 데이터로 정의한 적 웨이브, 여러 출격 지점과 겹침 순서 처리</p>
+      </div>
+      <div class="card">
+        <p class="tag">화면</p>
+        <h3>인게임 UI와 카메라</h3>
+        <p>골드·게이지·체력 표시, 생산 버튼 대기시간 표시, 드래그로 전장을 좌우로 이동하는 카메라, 스테이지 1 구성</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 핵심 구현 1 ===== -->
+<section id="attack">
+  <div class="wrap">
+    <p class="eyebrow">핵심 구현 1</p>
+    <h2 class="block-title">데이터로 고르는 유닛 공격 방식</h2>
+    <p class="files">IAttackBehaviour.cs · UnitBase.cs · UnitSO.cs · StateMachine.cs</p>
+    <div class="two">
+      <div>
+        <p class="qa"><b>전략 패턴</b> 공격 동작을 <code>IAttackBehaviour</code>(실행 가능 여부 → 시작 → 타격 → 종료)로 묶었습니다. 유닛은 어떤 공격인지 몰라도 같은 방식으로 호출합니다.</p>
+        <p class="qa"><b>팩토리</b> ScriptableObject의 공격 종류 값 하나로 <code>AttackFactory</code>가 동작을 만들어 줍니다. 새 메카를 추가할 때 데이터만 만들면 됩니다.</p>
+        <p class="qa"><b>상태 머신</b> 생성·행군·공격·사망 상태를 클래스로 나누고, 공격 판정은 공격 상태 안에서만 실행해 이동과 공격 로직이 섞이지 않게 했습니다.</p>
+        <p class="qa"><b>범위 공격</b> 전방 지점에 <code>OverlapCircleNonAlloc</code>을 써서 매 공격마다 배열을 새로 만들지 않도록 했습니다.</p>
+      </div>
+      <div>
+<pre class="code"><span class="c">// UnitSO의 공격 종류로 동작을 생성</span>
+<span class="k">public static</span> IAttackBehaviour Create(UnitSO so)
+    =&gt; so.attackKind <span class="k">switch</span>
+{
+    MeleeSingle =&gt; <span class="k">new</span> MeleeSingleBehaviour(so),
+    RangeSingle =&gt; <span class="k">new</span> RangedSingleBehaviour(so),
+    MeleeAOE    =&gt; <span class="k">new</span> MeleeAOEBehaviour(so),
+    RangeAOE    =&gt; <span class="k">new</span> RangedAOEBehaviour(so),
+    Protocol    =&gt; <span class="k">new</span> ProtocolBehaviour(so),
+    _ =&gt; <span class="k">null</span>
+};</pre>
+        <p class="code-cap"><b>프로토콜 메카 MK-9</b> · 한 번의 공격에 근접 2타와 전방 범위 폭발 1타를 시간차로 넣는 전용 공격입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 핵심 구현 2 ===== -->
+<section id="economy">
+  <div class="wrap">
+    <p class="eyebrow">핵심 구현 2</p>
+    <h2 class="block-title">골드와 프로토콜 게이지로 만드는 선택</h2>
+    <p class="files">GameManager.cs · TowerSpawner.cs · UnitStat.cs · Projectile.cs</p>
+    <div class="two">
+      <div>
+        <table class="stage-table">
+          <tr><th>자원</th><th>규칙</th></tr>
+          <tr><td class="s">골드</td><td>초당 12 자동 수입. 수입 강화 1단계마다 +3, 최대 보유량 +200 (최대 7단계)</td></tr>
+          <tr><td class="s">강화</td><td>아군 메카 공격력 단계마다 +10%. 이미 출격한 메카에도 바로 적용</td></tr>
+          <tr class="hl"><td class="s">게이지</td><td>적에게 준 피해만큼 충전, 1,000을 모으면 MK-9 출격 (재소환 대기 60초)</td></tr>
+        </table>
+        <ul class="points" style="margin-top:24px">
+          <li>골드를 메카 생산에 쓸지, 수입이나 공격력 강화에 투자할지 고르게 만들었습니다.</li>
+          <li>공격력 강화는 이벤트(<code>OnTowerDamageUpgrade</code>)로 알려, 전장에 있는 메카가 각자 능력치를 다시 계산합니다.</li>
+          <li>적을 처치할 때는 남은 체력만큼만 게이지를 채워, 큰 한 방으로 게이지가 과하게 차지 않게 했습니다.</li>
+        </ul>
+      </div>
+      <figure>
+        <!-- 스크린샷이 생기면 아래 div를 <img src="assets/mechaheroes-ingame.png" alt="인게임 전투 화면"> 으로 바꾸세요 -->
+        <div class="shot">인게임 전투 스크린샷 자리</div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 트러블슈팅 ===== -->
+<section id="trouble">
+  <div class="wrap">
+    <p class="eyebrow">Troubleshooting</p>
+    <h2 class="block-title" style="margin-bottom:32px">유닛이 제자리에서 떨리는 문제</h2>
+    <div class="two">
+      <div>
+        <p class="qa"><b>문제</b> 적과 맞붙은 메카가 공격하지 않고 걷기·공격 모션을 번갈아 반복하며 떨렸습니다.</p>
+        <p class="qa"><b>원인</b> 타깃 탐색이 한 번만 빗나가도 타깃이 사라져 행군 상태로 바뀌고, 다음 탐색에서 다시 공격 상태로 돌아오는 일이 반복됐습니다.</p>
+        <p class="qa"><b>해결</b> 세 가지를 함께 넣었습니다.</p>
+        <ul class="points" style="margin-top:8px">
+          <li>탐색이 <b>2번 연속</b> 실패해야 타깃을 해제</li>
+          <li>공격 상태에 들어온 뒤 <b>0.1초</b>는 타깃이 없어도 바로 나가지 않음</li>
+          <li>공격 모션이 재생되는 동안에는 상태 전환을 막아 공격이 중복 시작되지 않음</li>
+        </ul>
+      </div>
+<pre class="code"><span class="c">// 한 번 놓쳤다고 바로 타깃을 버리지 않음</span>
+Transform before = target;
+ScanTarget();
+
+<span class="k">if</span> (!target)
+{
+    _missCount++;
+    <span class="k">if</span> (_missCount &lt; MissToClear)  <span class="c">// MissToClear = 2</span>
+        target = before;
+}
+<span class="k">else</span> _missCount = 0;</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 개발 과정 ===== -->
+<section id="process">
+  <div class="wrap">
+    <p class="eyebrow">Process</p>
+    <h2 class="block-title" style="margin-bottom:32px">3일 동안 전투 시스템을 처음부터 완성했습니다</h2>
+    <div class="three">
+      <div class="card day">
+        <p class="when">DAY 1 · 9월 26일</p>
+        <h3>유닛 기초</h3>
+        <ul>
+          <li>프로젝트 세팅과 브랜치 전략</li>
+          <li>유닛 상태 머신 기초</li>
+          <li>공격 방식 4종 구현 (새벽)</li>
+        </ul>
+      </div>
+      <div class="card day">
+        <p class="when">DAY 2 · 9월 27일</p>
+        <h3>게임 루프 완성</h3>
+        <ul>
+          <li>스폰, 기지 체력, 골드, 메카 구매, 적 웨이브</li>
+          <li>프로토콜 메카 제작</li>
+          <li>아군·적 애니메이션과 공격 타이밍 연결</li>
+        </ul>
+      </div>
+      <div class="card day">
+        <p class="when">DAY 3 · 9월 28일</p>
+        <h3>마무리</h3>
+        <ul>
+          <li>인게임 UI 작업</li>
+          <li>전체 애니메이션 적용</li>
+          <li>스테이지 1 구성과 밸런스 조정</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap pager">
+    <a href="indgamegem.html">← 이전 프로젝트: 폭탄빵</a>
+    <a href="index.html#projects">전체 프로젝트 →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>© 2026 조상열 · <a href="mailto:tankg159@gmail.com">tankg159@gmail.com</a></footer>
+<script src="script.js"></script>
+</body>
+</html>

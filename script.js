@@ -6,8 +6,14 @@ document.querySelectorAll('.video[data-youtube]').forEach((box) => {
   const title = box.dataset.title || '플레이 영상';
 
   if (!id) {
-    box.classList.add('empty');
-    box.innerHTML = `<p><b>${title}</b>영상 준비 중입니다</p>`;
+    // 대표 이미지(data-poster)가 있으면 이미지를 보여 주고, 없으면 빈 칸으로 둡니다
+    if (box.dataset.poster) {
+      box.style.backgroundImage = `url("${box.dataset.poster}")`;
+      box.innerHTML = `<span class="label">${title} · 준비 중</span>`;
+    } else {
+      box.classList.add('empty');
+      box.innerHTML = `<p><b>${title}</b>영상 준비 중입니다</p>`;
+    }
     return;
   }
 
