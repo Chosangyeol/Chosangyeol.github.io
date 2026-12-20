@@ -8,7 +8,7 @@
 |---|---|
 | `index.html` | 첫 화면: 소개, 대표 프로젝트, 경력·학력·수상, 연락처 |
 | `astella.html` | Astella 상세 페이지 |
-| `indgamegem.html` | 빵집전쟁 상세 페이지 |
+| `bakerywar.html` | 빵집전쟁 상세 페이지 |
 | `bbib.html` | 삡앤뿝 상세 페이지 |
 | `mechaheroes.html` | 메카히어로즈 상세 페이지 |
 | `style.css` | 전체 디자인 |
@@ -41,7 +41,7 @@ https://www.youtube.com/watch?v=AbCdEfGhIjk → ID: AbCdEfGhIjk
 영상 자리는 8곳입니다.
 - `index.html`: 프로젝트 4개 각 1곳
 - `astella.html`: 1곳
-- `indgamegem.html`: 1곳
+- `bakerywar.html`: 1곳
 - `bbib.html`, `mechaheroes.html`: 각 1곳 (비워 두면 커버 이미지가 보입니다)
 
 ID를 비워 두면 "영상 준비 중"으로 보입니다.
@@ -50,7 +50,7 @@ ID를 비워 두면 "영상 준비 중"으로 보입니다.
 
 이미지를 `assets/`에 넣고, 아래 자리의 `<div class="shot">…</div>`를 `<img>` 태그로 바꿉니다.
 - `astella.html`: 체스 기믹 스크린샷 / GIF
-- `indgamegem.html`: 인게임 스크린샷
+- `bakerywar.html`: 인게임 스크린샷
 - `mechaheroes.html`: 인게임 전투 스크린샷
 
 ```html
