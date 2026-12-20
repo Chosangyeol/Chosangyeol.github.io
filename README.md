@@ -12,7 +12,9 @@
 | `mechaheroes.html` | 메카히어로즈 상세 페이지 |
 | `style.css` | 전체 디자인 |
 | `script.js` | 유튜브 영상 불러오기 |
-| `assets/` | 이미지 |
+| `assets/` | 이미지, 아이콘, 링크 미리보기 이미지(`og-*.jpg`) |
+| `404.html` | 없는 주소로 들어왔을 때 보이는 페이지 |
+| `favicon.ico` | 브라우저 탭 아이콘 |
 | `.nojekyll` | GitHub Pages가 파일을 그대로 쓰게 하는 빈 파일 |
 
 ## GitHub Pages에 올리기
