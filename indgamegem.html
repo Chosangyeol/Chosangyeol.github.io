@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>inDGameGem | 조상열 포트폴리오</title>
+<meta name="description" content="2025 대전 inD 게임잼 완성도 부문 우수상. 44시간 동안 만든 화살표 커맨드 2D 아케이드 게임.">
+<meta property="og:title" content="inDGameGem | 조상열 포트폴리오">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Cinzel:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">조상열<span>.</span></a>
+    <ul>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="astella.html">Astella</a></li>
+      <li><a href="indgamegem.html" aria-current="page">inDGameGem</a></li>
+      <li class="hide-sm"><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===== 개요 ===== -->
+<section class="p-hero noposter">
+  <div class="wrap grid">
+    <div class="two" style="align-items:center">
+      <div>
+        <p class="eyebrow">Project 02 · 게임잼</p>
+        <h1>inDGameGem</h1>
+        <p class="one">손님이 주문한 화살표 커맨드를 제한 시간 안에 입력해 빵을 파는 2D 아케이드 게임</p>
+        <p class="award">🏆 2025 대전 inD 게임잼 완성도 부문 우수상</p>
+      </div>
+      <!-- 유튜브 영상 ID를 data-youtube에 넣으세요 -->
+      <div class="video" id="video" data-youtube="" data-title="inDGameGem 플레이 영상"></div>
+    </div>
+    <table class="facts">
+      <tr><th>개발 기간</th><td>2025.07.11 ~ 07.13 (게임잼, 약 44시간)</td></tr>
+      <tr><th>엔진 / 언어</th><td>Unity 2022.3 (2D) / C#</td></tr>
+      <tr><th>개발 인원</th><td>5인 팀</td></tr>
+      <tr><th>내 역할</th><td>핵심 게임 로직과 브랜치 통합</td></tr>
+      <tr><th>기여도</th><td>직접 작성한 게임 코드의 약 62% (약 1,390줄), 커밋 122개 중 82개</td></tr>
+      <tr><th>저장소</th><td><a href="https://github.com/Chosangyeol/inDGameGem" target="_blank" rel="noopener">github.com/Chosangyeol/inDGameGem</a></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ===== 핵심 구현 ===== -->
+<section id="core">
+  <div class="wrap">
+    <p class="eyebrow">핵심 구현</p>
+    <h2 class="block-title">화살표 커맨드로 주문을 처리하는 핵심 루프</h2>
+    <p class="files">ArrowSystem.cs · GameManager.cs · StageData.cs</p>
+    <div class="two">
+      <div>
+        <table class="stage-table">
+          <tr><th>스테이지</th><th>커맨드 규칙</th></tr>
+          <tr><td class="s">1</td><td>방향키 6개, 정방향</td></tr>
+          <tr><td class="s">2</td><td>7개, 스페이스 키 추가</td></tr>
+          <tr class="hl"><td class="s">3</td><td>8개. 30% 확률로 <b>역방향 모드</b>(5개): 표시된 방향의 반대를 입력하고, 배경색이 바뀌어 알려 줌</td></tr>
+        </table>
+        <ul class="points" style="margin-top:24px">
+          <li>틀리면 시퀀스를 처음부터 다시 입력하고, 화살표 연출도 원래대로 되돌림</li>
+          <li>입력마다 재생하는 축소·페이드 코루틴을 화살표별로 관리해, 다시 시작할 때 진행 중인 연출을 안전하게 멈춤</li>
+          <li>GameManager에서 체력, 콤보, 스테이지 제한 시간, 일시정지·재시작, 엔딩까지 게임 흐름 전체를 관리</li>
+        </ul>
+      </div>
+      <div>
+<pre class="code"><span class="c">// ArrowSystem.CheckInput()</span>
+ArrowKey expected = sequence[currentKey];
+ArrowKey correctInput = isReverse
+    ? GetOpposite(expected) : expected;
+
+<span class="k">if</span> (key == correctInput)
+{
+    currentKey++;  <span class="c">// 다음 화살표로</span>
+    <span class="k">if</span> (currentKey &gt;= sequence.Count)
+        SuccessInput();
+}
+<span class="k">else</span> currentKey = 0;  <span class="c">// 처음부터</span></pre>
+        <p class="code-cap">정방향과 역방향을 판정식 한 줄로 처리해서, 입력 처리 코드를 모드별로 나누지 않았습니다.</p>
+        <figure style="margin-top:24px">
+          <!-- 스크린샷이 생기면 아래 div를 <img src="assets/indgamegem.png" alt="인게임 화면"> 으로 바꾸세요 -->
+          <div class="shot">인게임 스크린샷 자리</div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 개발 과정 ===== -->
+<section id="process">
+  <div class="wrap">
+    <p class="eyebrow">Process</p>
+    <h2 class="block-title" style="margin-bottom:32px">44시간 동안 핵심 로직을 만들고 팀 작업을 하나로 합쳤습니다</h2>
+    <div class="three">
+      <div class="card day">
+        <p class="when">DAY 1 · 7월 11일 저녁</p>
+        <h3>기본 루프 완성</h3>
+        <ul>
+          <li>저장소와 폴더 구조 세팅</li>
+          <li>화살표 입력 시스템 완성</li>
+          <li>게임 자동 진행, 손님 등장</li>
+        </ul>
+      </div>
+      <div class="card day">
+        <p class="when">DAY 2 · 7월 12일</p>
+        <h3>기능 확장과 통합</h3>
+        <ul>
+          <li>스페이스·역방향 모드 추가</li>
+          <li>팀원 작업 병합, UI·애니메이션 연결</li>
+          <li>스테이지 데이터, 적 사망 연출</li>
+        </ul>
+      </div>
+      <div class="card day">
+        <p class="when">DAY 3 · 7월 13일 오전</p>
+        <h3>마무리</h3>
+        <ul>
+          <li>컷씬과 대화 연결</li>
+          <li>버그 수정, 타이틀 시간 조정</li>
+          <li>팀원의 사운드·폰트 작업 반영</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">
+      <p><b>트러블슈팅 · 병합 후 씬이 깨지는 문제</b></p>
+      <p style="margin-top:6px">여러 명이 같은 씬을 수정한 브랜치를 합치다 작업 내용이 깨지는 일이 두 번 생겼습니다. 잘못된 병합을 revert로 되돌린 뒤 기능을 다시 연결해 복구했고, 이후 씬은 한 사람만 수정하고 나머지는 프리팹으로 나눠 작업하는 방식이 필요하다는 것을 배웠습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap pager">
+    <a href="astella.html">← 이전 프로젝트: Astella</a>
+    <a href="index.html#projects">전체 프로젝트 →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>© 2026 조상열 · <a href="mailto:tankg159@gmail.com">tankg159@gmail.com</a></footer>
+<script src="script.js"></script>
+</body>
+</html>

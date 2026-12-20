@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조상열 | 게임 클라이언트 프로그래머 포트폴리오</title>
+<meta name="description" content="Unity·C# 게임 클라이언트 프로그래머 조상열의 포트폴리오. 졸업작품 대상 Astella, 대전 inD 게임잼 수상작.">
+<meta property="og:title" content="조상열 | 게임 클라이언트 프로그래머">
+<meta property="og:description" content="설계부터 완성까지, 플레이 감각을 만드는 클라이언트 개발자">
+<meta property="og:image" content="assets/astella-poster-sm.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Cinzel:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">조상열<span>.</span></a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li class="hide-sm"><a href="#awards">Awards</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Game Client Programmer · Portfolio</p>
+    <h1>설계부터 완성까지,<br>플레이 감각을 만드는 클라이언트 개발자</h1>
+    <p class="name">조상열 <small>배재대학교 게임공학과 · 2027.02 졸업 예정</small></p>
+    <p class="intro">누구보다 게임을 좋아하는 개발자입니다. Unity와 C#으로 전투, 보스 AI, UI까지 클라이언트 전체를 직접 설계하고 끝까지 완성해 왔습니다.</p>
+    <div class="rule"></div>
+    <div class="chips">
+      <span class="chip">Unity</span>
+      <span class="chip">C#</span>
+      <span class="chip">C / C++</span>
+      <span class="chip">Git · SourceTree</span>
+      <span class="chip">Unreal</span>
+    </div>
+    <div class="btns">
+      <a class="btn solid" href="#projects">프로젝트 보기</a>
+      <a class="btn" href="https://github.com/Chosangyeol" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="mailto:tankg159@gmail.com">이메일</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Projects ===== -->
+<section id="projects">
+  <div class="wrap">
+    <p class="eyebrow">Projects</p>
+    <h2 class="sec-title">대표 프로젝트</h2>
+    <p class="sec-lead">완성해서 수상까지 이어진 두 프로젝트입니다. 각 프로젝트 페이지에서 구현 방식과 트러블슈팅을 자세히 볼 수 있습니다.</p>
+
+    <!-- Astella -->
+    <article class="project">
+      <div class="media">
+        <!-- 유튜브 영상 ID를 data-youtube에 넣으세요 -->
+        <div class="video" data-youtube="" data-title="Astella 플레이 영상"></div>
+      </div>
+      <div>
+        <p class="eyebrow">Project 01 · 졸업작품</p>
+        <h3 class="serif">Astella</h3>
+        <p class="one">보스 패턴을 읽고 백·헤드 어택과 카운터로 공략하는 3D 탑뷰 액션 RPG</p>
+        <p class="award">🏆 제19회 배재대학교 게임공학과 졸업작품 전시회 대상</p>
+        <dl class="mini-facts">
+          <dt>기간</dt><dd>2026.03 ~ 2026.10 (8개월)</dd>
+          <dt>인원</dt><dd>2인 · 클라이언트 개발 전체 담당</dd>
+          <dt>기술</dt><dd>Unity 2022.3 URP · C#</dd>
+        </dl>
+        <ul class="bullets">
+          <li>ScriptableObject 기반 스킬 시스템 (차징·퍼펙트 존·선입력 버퍼)</li>
+          <li>가중치 패턴 선택과 카운터 무력화가 있는 보스 AI 3종</li>
+          <li>최종 보스 체스판 기믹, 던전 섹터 진행, 오브젝트 풀링</li>
+        </ul>
+        <div class="links">
+          <a href="astella.html">자세히 보기 →</a>
+          <a href="https://github.com/Chosangyeol/SangDol" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- inDGameGem -->
+    <article class="project flip">
+      <div class="media">
+        <div class="video" data-youtube="" data-title="inDGameGem 플레이 영상"></div>
+      </div>
+      <div>
+        <p class="eyebrow">Project 02 · 게임잼</p>
+        <h3>inDGameGem</h3>
+        <p class="one">손님이 주문한 화살표 커맨드를 제한 시간 안에 입력해 빵을 파는 2D 아케이드 게임</p>
+        <p class="award">🏆 2025 대전 inD 게임잼 완성도 부문 우수상</p>
+        <dl class="mini-facts">
+          <dt>기간</dt><dd>2025.07.11 ~ 07.13 (약 44시간)</dd>
+          <dt>인원</dt><dd>5인 · 핵심 게임 로직과 브랜치 통합 담당</dd>
+          <dt>기여</dt><dd>게임 코드 약 62%, 커밋 122개 중 82개</dd>
+        </dl>
+        <ul class="bullets">
+          <li>스테이지별 규칙이 바뀌는 화살표 입력 시스템 (스페이스·역방향 모드)</li>
+          <li>체력, 콤보, 제한 시간, 엔딩까지 게임 흐름 전체 관리</li>
+          <li>5명의 작업을 하나로 합치는 통합 담당</li>
+        </ul>
+        <div class="links">
+          <a href="indgamegem.html">자세히 보기 →</a>
+          <a href="https://github.com/Chosangyeol/inDGameGem" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== About ===== -->
+<section id="about">
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h2 class="sec-title">이렇게 성장해 왔습니다</h2>
+    <p class="sec-lead">게임 개발 동아리 회장으로 후배들을 가르치고, 해외 연수와 실무 현장까지 경험하며 만드는 힘을 키웠습니다.</p>
+
+    <div class="about-grid">
+      <div class="card">
+        <p class="tag">Experience</p>
+        <h3>경력 · 활동</h3>
+        <ul class="tl">
+          <li><span class="when">2026.03 ~ 2027.02</span><span class="what">(주)에이알테크놀로지 XR개발팀<span class="sub">일학습병행제 참여, 1년 근무</span></span></li>
+          <li><span class="when">2024 ~ 2026</span><span class="what">게임 개발 동아리 PLAYER<span class="sub">2025~2026 회장, 1·2학년 대상 Unity 기초 멘토링 (주 1회)</span></span></li>
+          <li><span class="when">2025.01</span><span class="what">미국 벨뷰 대학 동계 연수<span class="sub">VR 프로젝트 진행</span></span></li>
+          <li><span class="when">2025</span><span class="what">배재대 신기술혁신융합사업단 서포터즈</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <p class="tag">Education</p>
+        <h3>학력</h3>
+        <ul class="tl">
+          <li><span class="when">2021.03 ~ 2027.02</span><span class="what">배재대학교 게임공학과<span class="sub">졸업 예정 · 학점 4.1 / 4.5</span></span></li>
+        </ul>
+        <h3 style="margin-top:28px">기술</h3>
+        <dl class="skills">
+          <dt>언어</dt><dd>C# · C / C++ · Java · SQL</dd>
+          <dt>엔진</dt><dd>Unity (주력) · Unreal</dd>
+          <dt>협업</dt><dd>GitHub · SourceTree · Visual Studio</dd>
+          <dt>AI 도구</dt><dd>Claude Code · Codex · Meshy AI</dd>
+        </dl>
+      </div>
+
+      <div class="card span2" id="awards">
+        <p class="tag">Awards</p>
+        <h3>수상</h3>
+        <ul class="tl awards">
+          <li class="hl"><span class="when">2026.10</span><span class="what">제19회 배재대학교 게임공학과 졸업작품 전시회 대상<span class="sub">배재대학교 · Astella</span></span></li>
+          <li><span class="when">2026.08</span><span class="what">2026 대전 inD 게임잼 수상<span class="sub">대전정보문화산업진흥원</span></span></li>
+          <li><span class="when">2025.09</span><span class="what">2025 순천 AI 게임잼 특별상<span class="sub">순천시</span></span></li>
+          <li class="hl"><span class="when">2025.07</span><span class="what">2025 대전 inD 게임잼 완성도 부문 우수상<span class="sub">대전정보문화산업진흥원 · inDGameGem</span></span></li>
+          <li><span class="when">2025.05</span><span class="what">제2회 COSS 스타트업 경진대회 실감미디어 분야 장려상<span class="sub">배재대 신기술혁신융합사업단</span></span></li>
+          <li><span class="when">2025.01</span><span class="what">NextGen StartUp Challenge 2등상<span class="sub">배재대 신기술혁신융합사업단 / 미국 벨뷰 대학</span></span></li>
+          <li><span class="when">2024.05</span><span class="what">제4회 AI·SW 아이디어 해커톤 챌린지 리그 우수상<span class="sub">배재대 AISW중심대학사업단</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2 class="sec-title">함께 게임을 만들고 싶습니다</h2>
+    <p class="sec-lead">게임 클라이언트 프로그래머 자리를 찾고 있습니다. 편하게 연락 주세요.</p>
+    <div class="btns">
+      <a class="btn solid" href="mailto:tankg159@gmail.com">tankg159@gmail.com</a>
+      <a class="btn" href="https://github.com/Chosangyeol" target="_blank" rel="noopener">github.com/Chosangyeol</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>© 2026 조상열 · Game Client Programmer</footer>
+<script src="script.js"></script>
+</body>
+</html>

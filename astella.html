@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astella | 조상열 포트폴리오</title>
+<meta name="description" content="졸업작품 전시회 대상작 Astella. 3D 탑뷰 액션 RPG의 스킬 시스템, 보스 AI, 체스판 기믹 구현.">
+<meta property="og:title" content="Astella | 조상열 포트폴리오">
+<meta property="og:image" content="assets/astella-poster-sm.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Cinzel:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">조상열<span>.</span></a>
+    <ul>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="astella.html" aria-current="page">Astella</a></li>
+      <li><a href="indgamegem.html">inDGameGem</a></li>
+      <li class="hide-sm"><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===== 개요 ===== -->
+<section class="p-hero">
+  <div class="wrap grid">
+    <img class="poster-thumb" src="assets/astella-poster.webp" width="1055" height="1491"
+         alt="Astella 전시회 포스터. 후드를 쓴 은발의 여전사 뒤로 고딕 성, 박쥐 형상의 악마, 웃는 광대가 있다">
+    <div>
+      <p class="eyebrow">Project 01 · 졸업작품</p>
+      <h1 class="serif">Astella</h1>
+      <p class="one">보스 패턴을 읽고 백·헤드 어택과 카운터로 공략하는 3D 탑뷰 액션 RPG</p>
+      <p class="award">🏆 제19회 배재대학교 게임공학과 졸업작품 전시회 대상 (2026.10.28)</p>
+      <table class="facts">
+        <tr><th>엔진 / 언어</th><td>Unity 2022.3 (URP) / C#</td></tr>
+        <tr><th>개발 기간</th><td>2026.03 ~ 2026.10 (약 8개월)</td></tr>
+        <tr><th>개발 인원</th><td>2인: 조상열 (클라이언트 개발 전체), 최원석 (기획 및 리소스)</td></tr>
+        <tr><th>규모</th><td>게임 스크립트 약 200개 (약 22,000줄)</td></tr>
+        <tr><th>플랫폼</th><td>PC, WebGL</td></tr>
+        <tr><th>저장소</th><td><a href="https://github.com/Chosangyeol/SangDol" target="_blank" rel="noopener">github.com/Chosangyeol/SangDol</a></td></tr>
+      </table>
+      <nav class="toc" aria-label="목차">
+        <a href="#video">플레이 영상</a>
+        <a href="#role">담당 업무</a>
+        <a href="#arch">구조</a>
+        <a href="#skill">스킬 시스템</a>
+        <a href="#boss">보스 전투</a>
+        <a href="#chess">체스판 기믹</a>
+        <a href="#systems">공통 시스템</a>
+        <a href="#trouble">트러블슈팅</a>
+        <a href="#retro">회고</a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 영상 ===== -->
+<section id="video">
+  <div class="wrap">
+    <p class="eyebrow">Gameplay</p>
+    <h2 class="block-title" style="margin-bottom:28px">플레이 영상</h2>
+    <!-- 유튜브 영상 ID를 data-youtube에 넣으세요 -->
+    <div class="video" data-youtube="" data-title="Astella 플레이 영상"></div>
+  </div>
+</section>
+
+<!-- ===== 담당 업무 ===== -->
+<section id="role">
+  <div class="wrap">
+    <p class="eyebrow">Role</p>
+    <h2 class="block-title">기획과 리소스를 뺀 클라이언트 전체를 개발했습니다</h2>
+    <div class="two wide-right" style="margin-top:32px">
+      <ul class="points">
+        <li><b>플레이어</b>: 클릭 이동, 4타 기본 공격, 스킬 6종, 아이덴티티(각성), 버프, 성흔(특성), 인벤토리, 장비</li>
+        <li><b>전투 AI</b>: 몬스터 FSM, 보스 패턴 시스템, 보스 3종</li>
+        <li><b>콘텐츠 흐름</b>: 필드, 던전 섹터 진행, Timeline 컷씬, 씬 전환</li>
+        <li><b>NPC</b>: 대화, 퀘스트, 상점, 제작, 장비 강화</li>
+        <li><b>UI·공통</b>: 전체 UI, 오브젝트 풀링, 사운드, 옵션</li>
+        <li><b>빌드</b>: PC/WebGL 빌드</li>
+      </ul>
+      <div class="stack bosses">
+        <div class="card"><p class="tag">필드 보스</p><h3>엘더 골렘</h3><p>공격을 받으면 전투 시작. 바위 창, 투석 등 경고 장판이 있는 범위 패턴</p></div>
+        <div class="card"><p class="tag">던전 중간 보스</p><h3>박쥐</h3><p>같은 패턴이 연속으로 나오지 않는 패턴 순환</p></div>
+        <div class="card"><p class="tag">던전 최종 보스</p><h3>광대 (Jester)</h3><p>HP 구간마다 특수 기믹(야바위, 체스)과 컷씬 연출</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 구조 ===== -->
+<section id="arch">
+  <div class="wrap">
+    <p class="eyebrow">Architecture</p>
+    <h2 class="block-title" style="margin-bottom:32px">상주 씬은 그대로, 콘텐츠 씬만 바꿔 끼웁니다</h2>
+    <div class="flow">
+      <div class="node"><p class="t">Title 씬</p><p>시작 화면</p></div>
+      <p class="arrow">→</p>
+      <div class="node main"><p class="t">Main 씬 (항상 유지)</p><p>Player · UI · Manager</p></div>
+      <p class="arrow">⇄</p>
+      <div class="node"><p class="t">필드 / 던전 씬</p><p>SceneChanger가 비동기로 로드·언로드</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <p class="tag">어디서 실행해도 동작</p>
+        <h3>SystemBootstrapper</h3>
+        <p><code>[RuntimeInitializeOnLoadMethod]</code>로 어느 씬에서 플레이를 시작해도 Main 씬을 자동으로 붙입니다. 작업 중인 씬에서 바로 실행할 수 있어 개발 속도가 빨라졌습니다.</p>
+      </div>
+      <div class="card">
+        <p class="tag">기능별 하위 시스템</p>
+        <h3>CharacterModel 조합 구조</h3>
+        <p>스탯, 스킬, 버프, 성흔, 인벤토리, 장비, 이동을 일반 C# 클래스로 나누고 <code>CharacterModel.Update()</code> 한 곳에서 갱신 순서를 제어합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 스킬 ===== -->
+<section id="skill">
+  <div class="wrap">
+    <p class="eyebrow">핵심 구현 1</p>
+    <h2 class="block-title">데이터로 조정하는 스킬 시스템</h2>
+    <p class="files">SkillBaseSO.cs · SkillBase.cs · C_SkillSystem.cs · PlayerAttackContainer.cs</p>
+    <div class="two">
+      <div>
+        <p class="qa"><b>데이터와 로직 분리</b> 쿨타임, 레벨별 계수, 타격 범위는 ScriptableObject에, 동작은 SkillBase 상속 클래스에 두어 기획자가 인스펙터에서 밸런스를 조정합니다.</p>
+        <p class="qa"><b>차징 단계</b> 누른 시간을 단계로 나눠 데미지와 범위 배율을 다르게 적용합니다. 화룡신권은 0·1·2초 기준 3단계입니다.</p>
+        <p class="qa"><b>퍼펙트 존</b> 단죄의 선풍은 2.0 ~ 2.4초에 키를 떼면 강화 공격이 나가고, 게이지 UI에 구간을 표시합니다.</p>
+        <p class="qa"><b>타격 판정</b> 애니메이션 이벤트 시점에 스킬 데이터의 형태대로 OverlapSphere 또는 OverlapBox로 판정합니다.</p>
+      </div>
+      <div>
+<pre class="code"><span class="c">// 행동 중에 누른 입력은 버리지 않고 저장</span>
+<span class="k">if</span> (!_model.canSkill || !_model.canMove)
+{
+    <span class="k">if</span> (targetSkill != null &amp;&amp; targetSkill.canUse)
+    {
+        bufferedSkill = targetSkill;
+        bufferedSlot = slot;
+        bufferRemaining = InputBufferDuration;
+    }
+    <span class="k">return</span>;
+}</pre>
+        <p class="code-cap"><b>선입력 버퍼</b> · 동작이 끝나는 순간 저장한 입력을 실행해 입력이 씹히지 않게 했습니다. 차징 스킬은 키를 뗀 입력까지 함께 버퍼링합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 보스 ===== -->
+<section id="boss">
+  <div class="wrap">
+    <p class="eyebrow">핵심 구현 2</p>
+    <h2 class="block-title">패턴을 읽고 반격하는 보스 전투</h2>
+    <p class="files">BossModel.cs · BossPatternBase.cs</p>
+    <div class="two">
+      <div class="vflow">
+        <div class="node"><p class="t">① HP 기준에 도달한 특수 패턴이 있으면 먼저 실행</p><p>한 번만 발동하는 기믹과 컷씬</p></div>
+        <p class="arrow">↓ 없으면</p>
+        <div class="node"><p class="t">② 쿨타임이 끝나고 사거리 안인 일반 패턴만 수집</p><p>패턴마다 쿨타임, 가중치, 사거리를 따로 설정</p></div>
+        <p class="arrow">↓</p>
+        <div class="node"><p class="t">③ 가중치 랜덤으로 선택해 실행, 후보가 없으면 추적</p><p>중간 보스는 직전 패턴을 빼서 반복을 막음</p></div>
+      </div>
+      <div class="stack">
+<pre class="code"><span class="c">// 정면·후면 판정: 내적(Dot)</span>
+<span class="k">float</span> dot = Vector3.Dot(transform.forward, dir);
+<span class="k">if</span> (dot &gt; 0.6f)  <span class="k">return</span> 1; <span class="c">// 헤드</span>
+<span class="k">if</span> (dot &lt; -0.6f) <span class="k">return</span> 2; <span class="c">// 백</span>
+<span class="k">return</span> 0;</pre>
+        <div class="card">
+          <p class="tag">카운터 → 무력화</p>
+          <p>카운터 가능 구간에 보스 머리 위로 이펙트를 띄우고, 정면에서 카운터 속성 공격(기본 공격, 아이덴티티)을 맞히면 진행 중인 패턴을 끊고 4초간 다운시킵니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 체스 ===== -->
+<section id="chess">
+  <div class="wrap">
+    <p class="eyebrow">핵심 구현 3</p>
+    <h2 class="block-title">최종 보스의 체스판 기믹</h2>
+    <p class="files">D1_Chess.cs · D1_Rook.cs · D1_FinalBoss.cs</p>
+    <div class="two">
+      <div>
+        <ol class="steps">
+          <li>무적 상태의 킹이 8×8 체스판에 내려오고, 카메라가 체스판 시점으로 바뀝니다.</li>
+          <li>한 줄씩 길이 열리고, 8칸 중 무작위 1칸만 비운 채 룩이 떨어져 돌진합니다.</li>
+          <li>지나온 줄에는 비숍 공격이 이어져서 뒤에 머무를 수 없습니다.</li>
+          <li>마지막 줄의 카운터 가능한 룩을 막으면 킹의 무적이 풀립니다.</li>
+          <li>제한 시간 안에 킹을 처치하지 못하면 큰 피해를 받습니다.</li>
+        </ol>
+        <p style="margin-top:14px">단계별 연출과 타이밍은 코루틴 하나로 순서대로 제어했습니다.</p>
+      </div>
+      <figure>
+        <!-- 스크린샷이나 GIF가 생기면 아래 div를 <img src="assets/chess.gif" alt="체스판 기믹 플레이 장면"> 으로 바꾸세요 -->
+        <div class="shot">체스 기믹 스크린샷 / GIF 자리</div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 공통 시스템 ===== -->
+<section id="systems">
+  <div class="wrap">
+    <p class="eyebrow">핵심 구현 4</p>
+    <h2 class="block-title" style="margin-bottom:32px">콘텐츠를 받쳐 주는 공통 시스템</h2>
+    <div class="grid2">
+      <div class="card">
+        <p class="tag">던전 섹터 진행</p>
+        <h3>클리어 조건을 인터페이스로 추상화</h3>
+        <p>적 처치, 상호작용, 지점 이동, 보스 처치를 <code>ISectorCondition</code>으로 묶고 순차·동시 모드를 지원합니다. 클리어하면 Timeline 컷씬, 문 개방, 다음 섹터 시작이 자동으로 이어집니다.</p>
+      </div>
+      <div class="card">
+        <p class="tag">오브젝트 풀링</p>
+        <h3>글로벌 풀과 스테이지 풀 분리</h3>
+        <p>공용 이펙트는 글로벌 풀에, 스테이지 전용 오브젝트는 스테이지 풀에 두고 이동할 때 스테이지 풀만 정리합니다. 풀 목록은 ScriptableObject로 관리합니다.</p>
+      </div>
+      <div class="card">
+        <p class="tag">버프 / 디버프</p>
+        <h3>상속 구조와 스택 처리</h3>
+        <p>스탯 증감, 지속 회복, 독, 기절, 혼란, 면역, 무적을 <code>BuffBase</code> 상속으로 구현했습니다. 같은 버프는 스택을 쌓고 지속시간을 갱신하며, 면역 중에는 디버프를 무시합니다.</p>
+      </div>
+      <div class="card">
+        <p class="tag">이벤트 + CSV</p>
+        <h3>로직과 UI, 기획과 개발 분리</h3>
+        <p>몬스터 처치, 아이템 획득 같은 사건을 정적 이벤트로 알려 퀘스트와 UI가 구독합니다. NPC 대화, 퀘스트, 상점 데이터는 기획자가 엑셀로 작성한 CSV로 불러옵니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 트러블슈팅 ===== -->
+<section id="trouble">
+  <div class="wrap">
+    <p class="eyebrow">Troubleshooting</p>
+    <h2 class="block-title" style="margin-bottom:32px">문제를 찾고 구조로 해결했습니다</h2>
+    <div class="three">
+      <div class="card">
+        <p class="tag">오브젝트 풀링</p>
+        <h3>같은 오브젝트가 두 번 반환됨</h3>
+        <p class="qa"><b>문제</b> 지속시간 종료와 스테이지 정리처럼 여러 경로에서 같은 이펙트가 반환되어, 하나의 오브젝트가 두 곳에서 쓰였습니다.</p>
+        <p class="qa"><b>원인</b> 풀이 Stack만 써서 이미 반환됐는지, 다른 풀의 것인지 구분하지 못했습니다.</p>
+        <p class="qa"><b>해결</b> 소유 목록과 반환 목록을 HashSet으로 관리해 중복 반환을 막았습니다.</p>
+      </div>
+      <div class="card">
+        <p class="tag">보스 AI</p>
+        <h3>같은 패턴이 연속으로 나옴</h3>
+        <p class="qa"><b>문제</b> 가중치 랜덤만 쓰니 같은 공격이 반복되어 전투가 단조로웠습니다.</p>
+        <p class="qa"><b>해결</b> 다른 후보가 있으면 직전 패턴을 후보에서 빼서 패턴이 고르게 나오도록 했습니다.</p>
+      </div>
+      <div class="card">
+        <p class="tag">조작감</p>
+        <h3>동작 중 스킬 입력이 씹힘</h3>
+        <p class="qa"><b>문제</b> 공격이나 회피 중에 누른 스킬이 무시되어 조작이 답답했습니다.</p>
+        <p class="qa"><b>해결</b> 입력 버퍼를 넣어 행동이 가능해지는 순간 저장된 입력을 실행했습니다. 차징 스킬은 뗀 입력까지 이어서 처리합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 회고 ===== -->
+<section id="retro">
+  <div class="wrap">
+    <p class="eyebrow">Retrospective</p>
+    <h2 class="block-title" style="margin-bottom:32px">돌아보고, 다음을 준비했습니다</h2>
+    <div class="stats">
+      <div><p class="n">22,000</p><p class="l">게임 스크립트 줄 수 (약 200개 파일)</p></div>
+      <div><p class="n">8개월</p><p class="l">2026.03 ~ 2026.10</p></div>
+      <div><p class="n">대상</p><p class="l">졸업작품 전시회</p></div>
+    </div>
+    <div class="three">
+      <div class="card">
+        <p class="tag">잘한 점</p>
+        <p>스킬, 아이템, 대화, 퀘스트 데이터를 ScriptableObject와 CSV로 분리해, 2인 팀에서 기획과 개발을 동시에 진행했습니다.</p>
+      </div>
+      <div class="card">
+        <p class="tag">아쉬운 점</p>
+        <p>CharacterModel에 전투, 상호작용, 이펙트 처리가 몰렸습니다. 다음에는 전투와 상호작용을 별도 컴포넌트로 나누겠습니다.</p>
+      </div>
+      <div class="card">
+        <p class="tag">AI 도구 활용</p>
+        <p>핵심 시스템은 직접 설계했고, 마무리 단계에서 AI 코딩 에이전트를 버그 재현과 빌드 검증에 활용했습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap pager">
+    <a href="index.html#projects">← 전체 프로젝트</a>
+    <a href="indgamegem.html">다음 프로젝트: inDGameGem →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>© 2026 조상열 · <a href="mailto:tankg159@gmail.com">tankg159@gmail.com</a></footer>
+<script src="script.js"></script>
+</body>
+</html>
